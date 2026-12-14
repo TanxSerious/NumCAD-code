@@ -52,6 +52,8 @@ python hf_generate_cad.py \
 
 ## Data layout
 
-Put the training JSON at `data/merged_train.json` and its images under `data/merged_root/`. Each JSON array entry needs a unique `id`, an `image` path relative to `data/merged_root/`, and `conversations` with one `human` prompt and one `gpt` target containing the Numeric Blueprint followed by the normalized CADQuery program. For inference, put JSONL requests with `question_id`, `image`, and `text` under `data/questions.jsonl`, and the referenced images under `data/test_images/`.
+Put the training JSON at `data/merged_train.json` and its images under `data/merged_root/`. Each training record links an image to the CADQuery program used as its supervision target. The blueprint preparation scripts insert plan v3 coarse-box comments into the norm15 program text; the model learns to generate that complete text from the image. The JSON reader accepts the source data format documented in `src/qwen3vl_cad/data.py`.
+
+For inference, put JSONL requests under `data/questions.jsonl` and the referenced images under `data/test_images/`. The inference reader expects `question_id`, `image`, and `text` fields.
 
 The preparation scripts are in `blueprint/`. `blueprint/build_merged.py` combines prepared source JSON files and image roots into the merged training layout.
