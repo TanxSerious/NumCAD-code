@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen3vl-cad-blueprint"
+version = "0.1.0"
+description = "Qwen3-VL image-to-CAD supervised training with numeric blueprints and ruler loss"
+requires-python = ">=3.10"
+dependencies = [
+  "torch",
+  "transformers",
+  "trl",
+  "peft",
+  "datasets",
+  "Pillow",
+  "accelerate",
+  "deepspeed",
+  "safetensors",
+]
+
+[project.optional-dependencies]
+blueprint = ["cadquery"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
